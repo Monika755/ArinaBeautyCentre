@@ -23,6 +23,10 @@ import Botox from './assets/botox.png'
 import Brows from './assets/brows.png'
 import Sugaring from './assets/sugaring.png'
 
+import Location from './assets/location.png'
+import Phone from './assets/phone.png'
+import Instagram from './assets/instagram.png'
+
 import './App.css'
 
 function App() {
@@ -30,7 +34,7 @@ function App() {
   const [showAllServices, setShowAllServices] = useState(false)
   const [selectedService, setSelectedService] = useState(null)
 
-  const phoneNumber = '077118690'
+  const phoneNumber = '+37477118690'
 
   // ================= CALL =================
 
@@ -38,49 +42,35 @@ function App() {
     window.location.href = `tel:${phoneNumber}`
   }
 
-  // ================= SCROLL SERVICES =================
+  // ================= SCROLL =================
+
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id)
+
+    if (section) {
+      section.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    }
+
+    setMenuOpen(false)
+  }
 
   const scrollToServices = () => {
-    const servicesSection = document.getElementById('services')
-
-    if (servicesSection) {
-      servicesSection.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      })
-    }
-
-    setMenuOpen(false)
+    scrollToSection('services')
   }
-
-  // ================= SCROLL ABOUT =================
 
   const scrollToAbout = () => {
-    const aboutSection = document.getElementById('about')
-
-    if (aboutSection) {
-      aboutSection.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      })
-    }
-
-    setMenuOpen(false)
+    scrollToSection('about')
   }
 
-  // ================= SCROLL SALON =================
-
   const scrollToSalon = () => {
-    const salonSection = document.getElementById('salon')
+    scrollToSection('salon')
+  }
 
-    if (salonSection) {
-      salonSection.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      })
-    }
-
-    setMenuOpen(false)
+  const scrollToContact = () => {
+    scrollToSection('contact')
   }
 
   // ================= SERVICE PRICES =================
@@ -98,7 +88,7 @@ function App() {
     needle: {
       title: 'Ասեղային մազահեռացում',
       prices: [
-        { name: '15 րոպե', price: '3000 ֏' },
+        { name: '15 րոպե', price: '3,000 ֏' },
         { name: '30 րոպե', price: '5,000 ֏' },
         { name: '45 րոպե', price: '8,000 ֏' },
         { name: '60 րոպե', price: '10,000 ֏' },
@@ -158,7 +148,7 @@ function App() {
     makeup: {
       title: 'Դիմահարդարում',
       prices: [
-        { name: 'Առօրյա(բնական) դիմահարդարում', price: '7 - 8,000 ֏' },
+        { name: 'Առօրյա (բնական) դիմահարդարում', price: '7 - 8,000 ֏' },
         { name: 'Երեկոյան դիմահարդարում', price: '8 - 9,000 ֏' },
         { name: 'Հարսանեկան դիմահարդարում', price: '20,000 ֏' },
         { name: 'Դեկոլտե', price: '3,000 ֏' },
@@ -262,9 +252,7 @@ function App() {
   return (
     <div className="page">
 
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
+      {/* ================= HEADER ================= */}
 
       <header className="header">
 
@@ -277,7 +265,6 @@ function App() {
             BEAUTY CENTRE
           </div>
         </div>
-
 
         <nav className={`nav ${menuOpen ? 'open' : ''}`}>
 
@@ -298,7 +285,6 @@ function App() {
             Գլխավոր
           </a>
 
-
           <a
             href="#services"
             onClick={(e) => {
@@ -308,7 +294,6 @@ function App() {
           >
             Ծառայություններ
           </a>
-
 
           <a
             href="#about"
@@ -320,7 +305,6 @@ function App() {
             Մեր մասին
           </a>
 
-
           <a
             href="#salon"
             onClick={(e) => {
@@ -331,12 +315,17 @@ function App() {
             Մեր սրահը
           </a>
 
-          <a href="#">
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToContact()
+            }}
+          >
             Կապ
           </a>
 
         </nav>
-
 
         <button
           className="booking-btn"
@@ -344,7 +333,6 @@ function App() {
         >
           Գրանցվել
         </button>
-
 
         <button
           className="menu"
@@ -357,9 +345,7 @@ function App() {
       </header>
 
 
-      {/* =====================================================
-          HERO
-      ===================================================== */}
+      {/* ================= HERO ================= */}
 
       <section className="hero">
 
@@ -369,7 +355,6 @@ function App() {
             ԳԵՂԵՑԿՈՒԹՅՈՒՆ ԵՎ ԽՆԱՄՔ
           </div>
 
-
           <h1>
             Arina
 
@@ -378,16 +363,13 @@ function App() {
             </span>
           </h1>
 
-
           <div className="line"></div>
-
 
           <p>
             Բացահայտեք ձեր գեղեցկությունը
             <br />
             մեր մասնագետների օգնությամբ
           </p>
-
 
           <div className="hero-buttons">
 
@@ -398,7 +380,6 @@ function App() {
               Գրանցվել
             </button>
 
-
             <button
               className="second-btn"
               onClick={scrollToServices}
@@ -408,18 +389,11 @@ function App() {
 
           </div>
 
-
-          {/* FEATURES */}
-
           <div className="features">
 
             <div className="feature">
-
               <div className="feature-icon">
-                <img
-                  src={Premium}
-                  alt="Premium"
-                />
+                <img src={Premium} alt="Premium" />
               </div>
 
               <span>
@@ -427,17 +401,11 @@ function App() {
                 <br />
                 որակ
               </span>
-
             </div>
 
-
             <div className="feature">
-
               <div className="feature-icon">
-                <img
-                  src={Team}
-                  alt="Team"
-                />
+                <img src={Team} alt="Team" />
               </div>
 
               <span>
@@ -445,17 +413,11 @@ function App() {
                 <br />
                 մասնագետներ
               </span>
-
             </div>
 
-
             <div className="feature">
-
               <div className="feature-icon">
-                <img
-                  src={Soap}
-                  alt="Soap"
-                />
+                <img src={Soap} alt="Soap" />
               </div>
 
               <span>
@@ -463,17 +425,11 @@ function App() {
                 <br />
                 պրոֆեսիոնալ նյութեր
               </span>
-
             </div>
 
-
             <div className="feature">
-
               <div className="feature-icon">
-                <img
-                  src={Heart}
-                  alt="Heart"
-                />
+                <img src={Heart} alt="Heart" />
               </div>
 
               <span>
@@ -481,15 +437,11 @@ function App() {
                 <br />
                 մոտեցում
               </span>
-
             </div>
 
           </div>
 
         </div>
-
-
-        {/* HERO IMAGE */}
 
         <div className="hero-image">
 
@@ -503,9 +455,7 @@ function App() {
       </section>
 
 
-      {/* =====================================================
-          SERVICES
-      ===================================================== */}
+      {/* ================= SERVICES ================= */}
 
       <section
         id="services"
@@ -519,19 +469,12 @@ function App() {
           </h2>
 
           <div className="services-line">
-
             <span></span>
-
-            <span>
-              ✦
-            </span>
-
+            <span>✦</span>
             <span></span>
-
           </div>
 
         </div>
-
 
         <div
           className={`services-wrapper ${
@@ -539,19 +482,14 @@ function App() {
           }`}
         >
 
-          {/* CARD 1 */}
-
           <div className="service-card">
 
             <div className="service-image">
-
               <img
                 src={Botox}
                 alt="Ներարկումային կոսմետոլոգիա"
               />
-
             </div>
-
 
             <div className="service-content">
 
@@ -579,19 +517,14 @@ function App() {
           </div>
 
 
-          {/* CARD 2 */}
-
           <div className="service-card">
 
             <div className="service-image">
-
               <img
                 src={Needle}
                 alt="Ասեղային մազահեռացում"
               />
-
             </div>
-
 
             <div className="service-content">
 
@@ -619,19 +552,14 @@ function App() {
           </div>
 
 
-          {/* CARD 3 */}
-
           <div className="service-card">
 
             <div className="service-image">
-
               <img
                 src={Diod}
                 alt="Դիոդային մազահեռացում"
               />
-
             </div>
-
 
             <div className="service-content">
 
@@ -659,19 +587,14 @@ function App() {
           </div>
 
 
-          {/* CARD 4 */}
-
           <div className="service-card">
 
             <div className="service-image">
-
               <img
                 src={Elos}
                 alt="Էլոս մազահեռացում"
               />
-
             </div>
-
 
             <div className="service-content">
 
@@ -699,19 +622,14 @@ function App() {
           </div>
 
 
-          {/* CARD 5 */}
-
           <div className="service-card">
 
             <div className="service-image">
-
               <img
                 src={Makeup}
                 alt="Դիմահարդարում"
               />
-
             </div>
-
 
             <div className="service-content">
 
@@ -739,19 +657,14 @@ function App() {
           </div>
 
 
-          {/* CARD 6 */}
-
           <div className="service-card">
 
             <div className="service-image">
-
               <img
                 src={Nail}
                 alt="Մատնահարդարում և ոտնահարդարում"
               />
-
             </div>
-
 
             <div className="service-content">
 
@@ -779,19 +692,14 @@ function App() {
           </div>
 
 
-          {/* CARD 7 */}
-
           <div className="service-card">
 
             <div className="service-image">
-
               <img
                 src={Cosmetolog}
                 alt="Դեմքի խնամք"
               />
-
             </div>
-
 
             <div className="service-content">
 
@@ -819,19 +727,14 @@ function App() {
           </div>
 
 
-          {/* CARD 8 */}
-
           <div className="service-card">
 
             <div className="service-image">
-
               <img
                 src={Brows}
                 alt="Հոնքերի և թարթիչների լամինացիա"
               />
-
             </div>
-
 
             <div className="service-content">
 
@@ -859,19 +762,14 @@ function App() {
           </div>
 
 
-          {/* CARD 9 */}
-
           <div className="service-card">
 
             <div className="service-image">
-
               <img
                 src={Hair}
                 alt="Վարսահարդարում"
               />
-
             </div>
-
 
             <div className="service-content">
 
@@ -899,19 +797,14 @@ function App() {
           </div>
 
 
-          {/* CARD 10 */}
-
           <div className="service-card">
 
             <div className="service-image">
-
               <img
                 src={Sugaring}
                 alt="Շուգարինգ"
               />
-
             </div>
-
 
             <div className="service-content">
 
@@ -940,9 +833,6 @@ function App() {
 
         </div>
 
-
-        {/* SHOW MORE */}
-
         <button
           className="show-more-services"
           onClick={() =>
@@ -957,49 +847,37 @@ function App() {
       </section>
 
 
-      {/* =====================================================
-          ABOUT
-      ===================================================== */}
+      {/* ================= ABOUT ================= */}
 
       <section
         id="about"
         className="about"
       >
 
-        {/* ABOUT IMAGES */}
-
         <div className="about-images">
 
           <div className="about-image about-image-main">
-
             <img
               src={Img5}
               alt="Arina Beauty Centre"
             />
-
           </div>
 
-
           <div className="about-image about-image-small">
-
             <img
               src={Img6}
               alt="Arina Beauty Centre"
             />
-
           </div>
 
         </div>
 
-
-        {/* ABOUT CONTENT */}
 
         <div className="about-content">
 
           <div className="about-label">
             ՄԵՐ ՄԱՍԻՆ
           </div>
-
 
           <h2>
             Գեղեցկությունը սկսվում է
@@ -1009,9 +887,7 @@ function App() {
             </span>
           </h2>
 
-
           <div className="about-line"></div>
-
 
           <p>
             Arina Beauty Centre-ը ստեղծված է,
@@ -1019,14 +895,12 @@ function App() {
             հաճելի և առանձնահատուկ։
           </p>
 
-
           <p>
             Մեզ համար կարևոր է ոչ միայն գեղեցիկ
             արդյունքը, այլև այն հարմարավետությունն
             ու հոգատարությունը, որը զգում եք
             մեր սրահում։
           </p>
-
 
           <p>
             Մեր փորձառու մասնագետները աշխատում են
@@ -1036,51 +910,34 @@ function App() {
             անհատական մոտեցում։
           </p>
 
-
-          {/* ABOUT STATS */}
-
           <div className="about-stats">
 
             <div className="about-stat">
-
-              <strong>
-                11+
-              </strong>
+              <strong>11+</strong>
 
               <span>
                 Տարի
                 <br />
                 փորձ
               </span>
-
             </div>
 
-
             <div className="about-stat">
-
-              <strong>
-                20+
-              </strong>
+              <strong>20+</strong>
 
               <span>
                 Մասնագետ
               </span>
-
             </div>
 
-
             <div className="about-stat">
-
-              <strong>
-                12.000+
-              </strong>
+              <strong>12.000+</strong>
 
               <span>
                 Տարեկան գոհ
                 <br />
                 հաճախորդ
               </span>
-
             </div>
 
           </div>
@@ -1090,16 +947,12 @@ function App() {
       </section>
 
 
-      {/* =====================================================
-          OUR SALON
-      ===================================================== */}
+      {/* ================= OUR SALON ================= */}
 
       <section
         id="salon"
         className="salon"
       >
-
-        {/* SALON HEADER */}
 
         <div className="salon-header">
 
@@ -1107,14 +960,11 @@ function App() {
             ARINA BEAUTY CENTRE
           </div>
 
-
           <h2>
             Մեր <span>սրահը</span>
           </h2>
 
-
           <div className="salon-line">
-
             <span></span>
 
             <i>
@@ -1122,9 +972,7 @@ function App() {
             </i>
 
             <span></span>
-
           </div>
-
 
           <p>
             Ջերմ, հարմարավետ և նրբաճաշակ միջավայր,
@@ -1135,11 +983,7 @@ function App() {
         </div>
 
 
-        {/* SALON GALLERY */}
-
         <div className="salon-gallery">
-
-          {/* IMAGE 1 */}
 
           <div className="salon-card salon-card-large">
 
@@ -1147,7 +991,6 @@ function App() {
               src={Img1}
               alt="Arina Beauty Centre սրահ"
             />
-
 
             <div className="salon-overlay">
 
@@ -1164,11 +1007,7 @@ function App() {
           </div>
 
 
-          {/* RIGHT SIDE */}
-
           <div className="salon-right">
-
-            {/* IMAGE 2 */}
 
             <div className="salon-card salon-card-top">
 
@@ -1176,7 +1015,6 @@ function App() {
                 src={Img2}
                 alt="Arina Beauty Centre ինտերիեր"
               />
-
 
               <div className="salon-overlay">
 
@@ -1193,15 +1031,12 @@ function App() {
             </div>
 
 
-            {/* IMAGE 3 */}
-
             <div className="salon-card salon-card-bottom">
 
               <img
                 src={Img3}
                 alt="Arina Beauty Centre սրահի ինտերիեր"
               />
-
 
               <div className="salon-overlay">
 
@@ -1222,8 +1057,6 @@ function App() {
         </div>
 
 
-        {/* SALON BOTTOM INFO */}
-
         <div className="salon-bottom">
 
           <div className="salon-bottom-item">
@@ -1231,7 +1064,6 @@ function App() {
             <span className="salon-number">
               01
             </span>
-
 
             <div>
 
@@ -1255,7 +1087,6 @@ function App() {
               02
             </span>
 
-
             <div>
 
               <strong>
@@ -1278,7 +1109,6 @@ function App() {
               03
             </span>
 
-
             <div>
 
               <strong>
@@ -1297,6 +1127,237 @@ function App() {
         </div>
 
       </section>
+
+
+      {/* =====================================================
+          CONTACT
+      ===================================================== */}
+
+      <section
+        id="contact"
+        className="contact-section"
+      >
+
+        <div className="contact-heading">
+
+          <div className="contact-label">
+            ARINA BEAUTY CENTRE
+          </div>
+
+          <h2>
+            Կապ <span>կամ գտնել մեզ</span>
+          </h2>
+
+          <div className="contact-heading-line">
+
+            <span></span>
+
+            <i>
+              ✦
+            </i>
+
+            <span></span>
+
+          </div>
+
+          <p>
+            Մենք սիրով սպասում ենք Ձեզ
+            Arina Beauty Centre-ում։
+          </p>
+
+        </div>
+
+
+        <div className="contact-info">
+
+          {/* LOCATION */}
+
+          <div className="contact-item">
+
+            <a
+              href="https://yandex.com/maps/?text=Ք․%20Արմավիր%2C%20Հանրապետության%2033"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-link"
+            >
+
+              <div className="contact-icon">
+
+                <img
+                  src={Location}
+                  alt="Location"
+                />
+
+              </div>
+
+              <div className="contact-text">
+
+                <span>
+                  Հասցե
+                </span>
+
+                <strong>
+                  Ք․ Արմավիր, Հանրապետության 33
+                </strong>
+
+              </div>
+
+            </a>
+
+          </div>
+
+
+          {/* PHONE */}
+
+          <div className="contact-item">
+
+            <a
+              href="tel:+37477118690"
+              className="contact-link"
+            >
+
+              <div className="contact-icon">
+
+                <img
+                  src={Phone}
+                  alt="Phone"
+                />
+
+              </div>
+
+              <div className="contact-text">
+
+                <span>
+                  Հեռախոս
+                </span>
+
+                <strong>
+                  +374 77 118690
+                </strong>
+
+              </div>
+
+            </a>
+
+          </div>
+
+
+          {/* INSTAGRAM */}
+
+          <div className="contact-item">
+
+            <a
+              href="https://www.instagram.com/arina_beauty_center/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-link"
+            >
+
+              <div className="contact-icon">
+
+                <img
+                  src={Instagram}
+                  alt="Instagram"
+                />
+
+              </div>
+
+              <div className="contact-text">
+
+                <span>
+                  Instagram
+                </span>
+
+                <strong>
+                  arina_beauty_center
+                </strong>
+
+              </div>
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          MAP
+      ===================================================== */}
+
+      <section className="map-section">
+
+        <div className="map-container">
+
+          <iframe
+            title="Arina Beauty Centre location"
+            src="https://yandex.com/map-widget/v1/?text=Ք․%20Արմավիր%2C%20Հանրապետության%2033&z=17"
+            allowFullScreen
+          ></iframe>
+
+
+          <div className="map-label">
+
+            <div className="map-label-small">
+              ARINA BEAUTY CENTRE
+            </div>
+
+            <h3>
+              Ձեր գեղեցկության
+              <br />
+              անկյունը
+            </h3>
+
+            <div className="map-label-line"></div>
+
+            <p>
+              Ք․ Արմավիր, Հանրապետության 33
+            </p>
+
+            <a
+              href="https://yandex.com/maps/?text=Ք․%20Արմավիր%2C%20Հանրապետության%2033"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Բացել քարտեզը →
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          FOOTER
+      ===================================================== */}
+
+      <footer className="footer">
+
+        <div className="footer-inner">
+
+          <div className="footer-brand">
+
+            <div className="footer-logo">
+              Arina
+            </div>
+
+            <div className="footer-sub">
+              BEAUTY CENTRE
+            </div>
+
+          </div>
+
+          <div className="footer-copy">
+            © 2026 Arina Beauty Centre
+          </div>
+
+        </div>
+
+      </footer>
 
 
       {/* =====================================================
@@ -1322,14 +1383,11 @@ function App() {
               ×
             </button>
 
-
             <h2>
               {selectedService.title}
             </h2>
 
-
             <div className="price-line"></div>
-
 
             <div className="price-list">
 
@@ -1344,7 +1402,6 @@ function App() {
                     <span>
                       {item.name}
                     </span>
-
 
                     <strong>
                       {item.price}
