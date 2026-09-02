@@ -78,11 +78,40 @@ function App() {
   const servicePrices = {
     botox: {
       title: 'Ներարկումային կոսմետոլոգիա',
-      prices: [
-        { name: 'Botox', price: 'ըստ գոտու' },
-        { name: 'Մեզոթերապիա', price: '15,000 ֏-ից' },
-        { name: 'Բիոռեվիտալիզացիա', price: '20,000 ֏-ից' },
-      ],
+      prices: [ 
+       
+        { name: 'Բոտուլինոթերապիա', price: '' },
+        { name: 'Լնդային ժպիտ', price: '15,000 ֏' },
+        { name: 'Քթի շրջան', price: '15,000 ֏' }, 
+        { name: 'Կզակի շրջան', price: '10,000 ֏' },
+        { name: 'Մարիոնետային կնճիռներ', price: '10,000 ֏' },
+        { name: 'Կիսետային կնճիռներ', price: '10,000 ֏' },
+        { name: 'Ամբողջ դեմք', price: '80,000 ֏' },
+        { name: '3 զոնա բոտոքս', price: '50,000 ֏' }, 
+
+         { name: 'Քրտնարտադրության բուժում', price: '' },
+        { name: 'Ներբաններ', price: '60 -70,000 ֏' },
+        { name: 'Ափեր', price: '60 - 70,000 ֏' }, 
+        { name: 'Թևատակեր', price: '50,000 ֏' },
+        { name: 'Միգրենի բուժում', price: '40 - 60,000 ֏' },
+ 
+
+        
+         { name: 'Մեզոթերապիա + պիլինգ', price: '' },
+        { name: 'Plurial + նշաթթվային պիլինգ', price: '25,600 ֏' },
+        { name: 'Plurial + Tranexam', price: '26,400 ֏' }, 
+        { name: 'Մեզոթերապիա 2 սրվակ + Prx T33', price: '34,400 ֏' },
+        { name: 'Plurial + Prx T33 ', price: '38,000 ֏' }, 
+        { name: 'Հակապիգմենտային մեզո + Tranexam ', price: '30,400 ֏' },
+        { name: 'Մեզոթերապիա  + Peach peel ', price: '28,000 ֏' },
+ 
+          { name: 'Պլազմոթերապիա', price: '' },
+        { name: '1 սրվակ', price: '15,000 ֏' },
+        { name: '2 սրվակ', price: '20,000 ֏' },
+        { name: '3 սրվակ', price: '25,000 ֏' },
+
+      ], 
+      
     },
 
     needle: {
@@ -141,7 +170,7 @@ function App() {
         { name: 'Բիկինի (նստատեղ)', price: '3,000 ֏' },
         { name: 'Ոտքեր', price: '10,000 ֏' },
         { name: 'Ոտքեր (մինչև ծունկ)', price: '6,000 ֏' },
-        { name: 'Ամբողջ մարմին', price: '20 - 25,000 ֏' },
+        { name: 'Ամբողջ մարմին', price: '15 - 20,000 ֏' },
       ],
     },
 
@@ -230,21 +259,43 @@ function App() {
     },
 
     sugaring: {
-      title: 'Շուգարինգ',
-      prices: [
-        { name: 'Դեմք', price: '2,000 ֏' },
-        { name: 'Բեղիկներ', price: '1,000 ֏' },
-        { name: 'Կզակ', price: '1,500 ֏' },
-        { name: 'Թևատակեր', price: '2,500 ֏' },
-        { name: 'Ձեռքեր մինչև արմունկ', price: '3,000 ֏' },
-        { name: 'Ամբողջ ձեռք', price: '5,000 ֏' },
-        { name: 'Ոտքեր մինչև ծունկ', price: '4,000 ֏' },
-        { name: 'Ամբողջ ոտքեր', price: '7,000 ֏' },
-        { name: 'Բիկինի կլասիկ', price: '4,000 ֏' },
-        { name: 'Բիկինի խորը', price: '6,000 ֏' },
-        { name: 'Որովայն', price: '3,000 ֏' },
-        { name: 'Մեջք', price: '6,000 ֏' },
-        { name: 'Ամբողջ մարմին', price: '20,000 ֏' },
+      title: 'Շուգարինգ և ոսկ',
+      prices: [ 
+      { name: 'Sugaring ', price: '' },
+
+        { name: ' Դեմք', price: '4,000 ֏' },
+        { name: ' Բակեր', price: '2,000 ֏' },
+        { name: ' Վերին շուրթ', price: '1,000 ֏' },
+        { name: ' Ճակատ', price: '2,000 ֏' },
+        { name: ' Պարանոց', price: '2,000 ֏' },
+        { name: ' Ծոծրակ', price: '2,000 ֏' },
+        { name: ' Կզակ', price: '1,000 ֏' }, 
+        { name: ' Մեջք', price: '4 - 5,000 ֏' }, 
+        { name: ' Որովայն', price: '4 - 5,000 ֏' },
+        { name: ' Բիկինի կլասիկ', price: '4,000 ֏' },  
+        { name: ' Կրծքավանդակ', price: '3,000 ֏' },
+        { name: ' Նստատեղ', price: '4,000 ֏' },
+        { name: ' Թևատակեր', price: '2,000 ֏' },
+        { name: ' Ձեռքեր', price: '4 -5,000 ֏' }, 
+        { name: ' Ոտքեր', price: '5 - 6,000 ֏' }, 
+         
+        { name: 'Մազահեռացում ոսկով', price: '' },
+        { name: 'Դեմք', price: '4,000 ֏' },
+        { name: 'Բակեր', price: '1,000 ֏' },
+        { name: 'Վերին շուրթ', price: '500 ֏' },
+        { name: 'Ճակատ', price: '1,000 ֏' },
+        { name: 'Պարանոց', price: '2,000 ֏' },
+        { name: 'Ծոծրակ', price: '2,000 ֏' },
+        { name: 'Կզակ', price: '1,000 ֏' }, 
+        { name: 'Մեջք', price: '3 - 4,000 ֏' }, 
+        { name: 'Որովայն', price: '3 - 4,000 ֏' },
+        { name: 'Բիկինի կլասիկ', price: '4,000 ֏' },  
+        { name: 'Կրծքավանդակ', price: '3,000 ֏' },
+        { name: 'Նստատեղ', price: '3,000 ֏' },
+        { name: 'Թևատակեր', price: '2,000 ֏' },
+        { name: 'Ձեռքեր', price: '3 - 4,000 ֏' }, 
+        { name: 'Ոտքեր', price: '5 - 6,000 ֏' },
+
       ],
     },
   }
@@ -262,7 +313,7 @@ function App() {
           </div>
 
           <div className="logo-sub">
-            BEAUTY CENTRE
+            BEAUTY CENTER
           </div>
         </div>
 
@@ -359,7 +410,7 @@ function App() {
             Arina
 
             <span>
-              BEAUTY CENTRE
+              BEAUTY CENTER
             </span>
           </h1>
 
@@ -447,7 +498,7 @@ function App() {
 
           <img
             src={Img7}
-            alt="Arina Beauty Centre"
+            alt="Arina Beauty Center"
           />
 
         </div>
@@ -809,7 +860,7 @@ function App() {
             <div className="service-content">
 
               <h3>
-                Շուգարինգ
+                Շուգարինգ և ոսկ
               </h3>
 
               <p>
@@ -890,7 +941,7 @@ function App() {
           <div className="about-line"></div>
 
           <p>
-            Arina Beauty Centre-ը ստեղծված է,
+            Arina Beauty Center-ը ստեղծված է,
             որպեսզի յուրաքանչյուր այց դառնա
             հաճելի և առանձնահատուկ։
           </p>
@@ -957,7 +1008,7 @@ function App() {
         <div className="salon-header">
 
           <div className="salon-label">
-            ARINA BEAUTY CENTRE
+            ARINA BEAUTY CENTER
           </div>
 
           <h2>
@@ -1141,7 +1192,7 @@ function App() {
         <div className="contact-heading">
 
           <div className="contact-label">
-            ARINA BEAUTY CENTRE
+            ARINA BEAUTY CENTER
           </div>
 
           <h2>
@@ -1162,7 +1213,7 @@ function App() {
 
           <p>
             Մենք սիրով սպասում ենք Ձեզ
-            Arina Beauty Centre-ում։
+            Arina Beauty Center-ում։
           </p>
 
         </div>
@@ -1301,7 +1352,7 @@ function App() {
           <div className="map-label">
 
             <div className="map-label-small">
-              ARINA BEAUTY CENTRE
+              ARINA BEAUTY CENTER
             </div>
 
             <h3>
@@ -1346,13 +1397,13 @@ function App() {
             </div>
 
             <div className="footer-sub">
-              BEAUTY CENTRE
+              BEAUTY CENTER
             </div>
 
           </div>
 
           <div className="footer-copy">
-            © 2026 Arina Beauty Centre
+            © 2026 Arina Beauty Center
           </div>
 
         </div>
